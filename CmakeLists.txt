@@ -1,0 +1,48 @@
+cmake_minimum_required(VERSION 3.10)
+
+# set(CMAKE_C_COMPILER "C:/Program Files/mingw64/bin/gcc.exe")
+# set(CMAKE_CXX_COMPILER "C:/Program Files/mingw64/bin/g++.exe")
+
+project(Hero_Game)
+
+#cpp standard
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD_REQUIRED True)
+
+# 设置调试模式（自动添加 -O0 和 -g（GCC/MinGW）或 /Zi（MSVC））
+set(CMAKE_BUILD_TYPE Debug)
+# # 手动加入 -g 编译标识， 生成gdb使用的调试信息
+add_compile_options(-g)
+
+# output directory
+set(EXECUTABLE_OUTPUT_PATH  "${PROJECT_SOURCE_DIR}/bin")
+
+# target executable file
+# We can use this 
+# add_executable(MyStep 
+# "${PROJECT_SOURCE_DIR}/src/main.cpp"
+# "${PROJECT_SOURCE_DIR}/src/mydemo_1.cpp"
+# "${PROJECT_SOURCE_DIR}/src/mydemo_2.cpp")
+
+# Or more simply globbing all .cpp file in src folder:
+file(GLOB SOURCES "${PROJECT_SOURCE_DIR}/src/*.cpp")#新增源文件时不用修改 CMakeLists.txt，但缺点是：CMake 不会自动检测新增的源文件（除非手动重新执行 cmake ..）
+add_executable(Hero_Game ${SOURCES})
+
+# add include directory
+include_directories(inc)
+
+#linux下：
+#shell指令bulid目录下：
+# mkdir build
+# cd build
+# cmake ..
+# make
+# 清除缓存
+# make clean 
+
+#Windows下：
+# 1.cmake -G "MinGW Makefiles" ..
+# 2.mingw32-make
+# 清除缓存
+# mingw32-make clean
+
